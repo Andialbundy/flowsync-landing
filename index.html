@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowSync — Automate Your Team's Workflow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#0EA5E9',
+            secondary: '#38BDF8',
+            cta:       '#F97316',
+            surface:   '#F0F9FF',
+            ink:       '#0C4A6E',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-ink antialiased">
+
+  <!-- ─── Floating Navbar ───────────────────────────────────────────────── -->
+  <header class="fixed top-4 left-4 right-4 z-50">
+    <nav class="max-w-6xl mx-auto bg-white/90 backdrop-blur-md border border-sky-100 rounded-2xl px-5 py-3 flex items-center justify-between shadow-sm">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 cursor-pointer" aria-label="FlowSync home">
+        <svg class="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        <span class="text-lg font-700 text-ink">FlowSync</span>
+      </a>
+      <!-- Links (desktop) -->
+      <ul class="hidden md:flex items-center gap-6 text-sm font-500 text-slate-600">
+        <li><a href="#features" class="hover:text-primary transition-colors duration-200 cursor-pointer">Features</a></li>
+        <li><a href="#how-it-works" class="hover:text-primary transition-colors duration-200 cursor-pointer">How it works</a></li>
+        <li><a href="#pricing" class="hover:text-primary transition-colors duration-200 cursor-pointer">Pricing</a></li>
+      </ul>
+      <!-- CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="hidden md:inline-block text-sm font-500 text-slate-600 hover:text-primary transition-colors duration-200 cursor-pointer">Sign in</a>
+        <a href="#pricing" class="inline-flex items-center gap-1.5 bg-cta hover:bg-orange-600 text-white text-sm font-600 px-4 py-2 rounded-xl transition-colors duration-200 cursor-pointer min-h-[44px]">
+          Start free
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────────────── -->
+  <section id="hero" class="min-h-screen flex flex-col items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 bg-sky-100 text-primary text-xs font-600 px-3 py-1.5 rounded-full mb-6">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>
+        Now in public beta
+      </span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-700 leading-tight text-ink mb-6">
+        Ship faster with<br/>
+        <span class="text-primary">automated workflows</span>
+      </h1>
+      <p class="text-lg text-slate-600 leading-relaxed max-w-xl mx-auto mb-10">
+        FlowSync connects your tools, eliminates repetitive tasks, and keeps your team aligned — without writing a single line of code.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#pricing" class="inline-flex items-center gap-2 bg-cta hover:bg-orange-600 text-white font-600 px-7 py-3.5 rounded-xl transition-colors duration-200 cursor-pointer min-h-[44px] w-full sm:w-auto justify-center">
+          Get started free
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#how-it-works" class="inline-flex items-center gap-2 bg-white hover:bg-sky-50 text-ink font-500 px-7 py-3.5 rounded-xl border border-sky-200 transition-colors duration-200 cursor-pointer min-h-[44px] w-full sm:w-auto justify-center">
+          <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Watch demo
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-slate-500">No credit card required · Free for up to 3 users</p>
+    </div>
+
+    <!-- Product mockup -->
+    <div class="mt-16 max-w-4xl mx-auto w-full px-4">
+      <div class="bg-white rounded-2xl border border-sky-100 shadow-xl overflow-hidden">
+        <!-- Mock browser bar -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-red-400 block"></span>
+          <span class="w-3 h-3 rounded-full bg-yellow-400 block"></span>
+          <span class="w-3 h-3 rounded-full bg-green-400 block"></span>
+          <div class="ml-3 flex-1 bg-white rounded-lg border border-slate-200 px-3 py-1 text-xs text-slate-400 text-left max-w-xs">
+            app.flowsync.io/workflows
+          </div>
+        </div>
+        <!-- Mock dashboard -->
+        <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-surface rounded-xl p-4 border border-sky-100">
+            <div class="text-xs font-600 text-slate-500 mb-1">Tasks automated</div>
+            <div class="text-2xl font-700 text-primary">2,847</div>
+            <div class="text-xs text-green-600 font-500 mt-1">↑ 18% this week</div>
+          </div>
+          <div class="bg-surface rounded-xl p-4 border border-sky-100">
+            <div class="text-xs font-600 text-slate-500 mb-1">Time saved</div>
+            <div class="text-2xl font-700 text-primary">94h</div>
+            <div class="text-xs text-green-600 font-500 mt-1">↑ 12% this week</div>
+          </div>
+          <div class="bg-surface rounded-xl p-4 border border-sky-100">
+            <div class="text-xs font-600 text-slate-500 mb-1">Active workflows</div>
+            <div class="text-2xl font-700 text-primary">31</div>
+            <div class="text-xs text-slate-400 font-500 mt-1">across 4 integrations</div>
+          </div>
+          <!-- Flow canvas mock -->
+          <div class="sm:col-span-3 bg-slate-50 rounded-xl border border-slate-200 p-4 flex items-center gap-3 flex-wrap">
+            <div class="bg-white border border-primary/30 rounded-lg px-4 py-2.5 text-sm font-500 text-ink shadow-sm">
+              📥 New form submission
+            </div>
+            <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <div class="bg-primary text-white rounded-lg px-4 py-2.5 text-sm font-500 shadow-sm">
+              Add to CRM
+            </div>
+            <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <div class="bg-white border border-primary/30 rounded-lg px-4 py-2.5 text-sm font-500 text-ink shadow-sm">
+              Send welcome email
+            </div>
+            <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <div class="bg-white border border-primary/30 rounded-lg px-4 py-2.5 text-sm font-500 text-ink shadow-sm">
+              Notify Slack
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Social Proof Bar ──────────────────────────────────────────────── -->
+  <section class="py-10 bg-white border-y border-sky-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-sm text-slate-500 font-500 mb-6">Trusted by teams at</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 opacity-50">
+        <!-- Placeholder brand wordmarks -->
+        <span class="text-xl font-700 text-slate-400">Acme</span>
+        <span class="text-xl font-700 text-slate-400">Prismatic</span>
+        <span class="text-xl font-700 text-slate-400">Helios</span>
+        <span class="text-xl font-700 text-slate-400">Nexus</span>
+        <span class="text-xl font-700 text-slate-400">Verda</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Features ─────────────────────────────────────────────────────── -->
+  <section id="features" class="py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-700 text-ink mb-4">Everything you need to move faster</h2>
+        <p class="text-slate-600 max-w-xl mx-auto leading-relaxed">Built for modern teams that want automation without the complexity.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="bg-white border border-sky-100 rounded-2xl p-6 hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-default group">
+          <div class="w-11 h-11 bg-sky-100 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3 class="font-700 text-ink mb-2">Visual workflow builder</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Drag-and-drop editor with 100+ pre-built steps. Connect apps in minutes, not hours.</p>
+        </div>
+        <!-- Feature 2 -->
+        <div class="bg-white border border-sky-100 rounded-2xl p-6 hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-default group">
+          <div class="w-11 h-11 bg-sky-100 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <h3 class="font-700 text-ink mb-2">Native integrations</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Slack, GitHub, Notion, Salesforce, and 200+ more. Your stack, fully connected.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="bg-white border border-sky-100 rounded-2xl p-6 hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-default group">
+          <div class="w-11 h-11 bg-sky-100 text-primary rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="font-700 text-ink mb-2">Real-time analytics</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">See exactly how much time each workflow saves. Identify bottlenecks instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How it works ──────────────────────────────────────────────────── -->
+  <section id="how-it-works" class="py-24 bg-white border-y border-sky-100 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-700 text-ink mb-4">Up and running in 3 steps</h2>
+      </div>
+      <div class="space-y-10">
+        <div class="flex items-start gap-6">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-700 text-sm">1</div>
+          <div>
+            <h3 class="font-700 text-ink mb-1">Connect your apps</h3>
+            <p class="text-slate-600 leading-relaxed text-sm">Authorize the tools your team already uses. One-click OAuth, no API keys needed.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-700 text-sm">2</div>
+          <div>
+            <h3 class="font-700 text-ink mb-1">Build your workflow</h3>
+            <p class="text-slate-600 leading-relaxed text-sm">Use the visual editor to define triggers and actions. Start from a template or build from scratch.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-700 text-sm">3</div>
+          <div>
+            <h3 class="font-700 text-ink mb-1">Watch it run</h3>
+            <p class="text-slate-600 leading-relaxed text-sm">FlowSync handles execution, retries, and logging. You focus on work that matters.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Testimonials ──────────────────────────────────────────────────── -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-700 text-ink text-center mb-16">What teams are saying</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="bg-white border border-sky-100 rounded-2xl p-6 hover:shadow-md transition-shadow duration-200">
+          <blockquote class="text-sm text-slate-600 leading-relaxed italic mb-5">
+            "We cut our onboarding process from 3 days to 4 hours. FlowSync is the backbone of our ops team now."
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center text-primary font-700 text-sm">SR</div>
+            <div>
+              <div class="text-sm font-600 text-ink">Sarah R.</div>
+              <div class="text-xs text-slate-500">Head of Ops, Prismatic</div>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="bg-white border border-sky-100 rounded-2xl p-6 hover:shadow-md transition-shadow duration-200">
+          <blockquote class="text-sm text-slate-600 leading-relaxed italic mb-5">
+            "Finally, a no-code tool that doesn't make engineers cringe. The Zapier killer we've been waiting for."
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center text-primary font-700 text-sm">MT</div>
+            <div>
+              <div class="text-sm font-600 text-ink">Marcus T.</div>
+              <div class="text-xs text-slate-500">CTO, Helios Labs</div>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="bg-white border border-sky-100 rounded-2xl p-6 hover:shadow-md transition-shadow duration-200">
+          <blockquote class="text-sm text-slate-600 leading-relaxed italic mb-5">
+            "Our sales team saves 12 hours a week on data entry alone. The ROI was immediate."
+          </blockquote>
+          <figcaption class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sky-100 flex items-center justify-center text-primary font-700 text-sm">JL</div>
+            <div>
+              <div class="text-sm font-600 text-ink">Jess L.</div>
+              <div class="text-xs text-slate-500">VP Sales, Nexus Corp</div>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Pricing ───────────────────────────────────────────────────────── -->
+  <section id="pricing" class="py-24 bg-white border-t border-sky-100 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl sm:text-4xl font-700 text-ink mb-4">Simple, honest pricing</h2>
+        <p class="text-slate-600">Scale as your team grows. Cancel anytime.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <!-- Free -->
+        <div class="bg-surface border border-sky-100 rounded-2xl p-6">
+          <div class="text-sm font-600 text-slate-500 mb-2">Free</div>
+          <div class="text-4xl font-700 text-ink mb-1">$0<span class="text-lg font-400 text-slate-400">/mo</span></div>
+          <p class="text-sm text-slate-500 mb-6">Up to 3 users</p>
+          <ul class="space-y-3 mb-8 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>5 active workflows</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>500 runs/month</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Community support</li>
+          </ul>
+          <a href="#" class="block text-center border border-primary text-primary hover:bg-primary hover:text-white font-600 py-3 rounded-xl transition-colors duration-200 cursor-pointer min-h-[44px] leading-none flex items-center justify-center">
+            Get started
+          </a>
+        </div>
+        <!-- Starter (highlighted) -->
+        <div class="bg-primary text-white rounded-2xl p-6 shadow-xl relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-white text-xs font-700 px-3 py-1 rounded-full">Most popular</span>
+          <div class="text-sm font-600 text-sky-200 mb-2">Starter</div>
+          <div class="text-4xl font-700 mb-1">$29<span class="text-lg font-400 text-sky-200">/mo</span></div>
+          <p class="text-sm text-sky-200 mb-6">Up to 10 users</p>
+          <ul class="space-y-3 mb-8 text-sm text-sky-100">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Unlimited workflows</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>10,000 runs/month</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Priority email support</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Advanced analytics</li>
+          </ul>
+          <a href="#" class="block text-center bg-cta hover:bg-orange-600 text-white font-600 py-3 rounded-xl transition-colors duration-200 cursor-pointer min-h-[44px] leading-none flex items-center justify-center">
+            Start free trial
+          </a>
+        </div>
+        <!-- Pro -->
+        <div class="bg-surface border border-sky-100 rounded-2xl p-6">
+          <div class="text-sm font-600 text-slate-500 mb-2">Pro</div>
+          <div class="text-4xl font-700 text-ink mb-1">$99<span class="text-lg font-400 text-slate-400">/mo</span></div>
+          <p class="text-sm text-slate-500 mb-6">Unlimited users</p>
+          <ul class="space-y-3 mb-8 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Everything in Starter</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>100k runs/month</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Dedicated Slack support</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Custom integrations</li>
+          </ul>
+          <a href="#" class="block text-center border border-primary text-primary hover:bg-primary hover:text-white font-600 py-3 rounded-xl transition-colors duration-200 cursor-pointer min-h-[44px] leading-none flex items-center justify-center">
+            Contact sales
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Final CTA ─────────────────────────────────────────────────────── -->
+  <section class="py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto bg-primary rounded-3xl p-10 text-center text-white">
+      <h2 class="text-3xl font-700 mb-4">Ready to automate everything?</h2>
+      <p class="text-sky-100 mb-8 leading-relaxed">Join 2,000+ teams already saving hours every week with FlowSync.</p>
+      <a href="#pricing" class="inline-flex items-center gap-2 bg-cta hover:bg-orange-600 text-white font-600 px-8 py-4 rounded-xl transition-colors duration-200 cursor-pointer min-h-[44px]">
+        Start for free — no card needed
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="bg-white border-t border-sky-100 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span class="font-600 text-ink">FlowSync</span>
+      </div>
+      <p>© 2025 FlowSync, Inc. All rights reserved.</p>
+      <nav class="flex gap-4" aria-label="Footer">
+        <a href="#" class="hover:text-primary transition-colors duration-200 cursor-pointer">Privacy</a>
+        <a href="#" class="hover:text-primary transition-colors duration-200 cursor-pointer">Terms</a>
+        <a href="#" class="hover:text-primary transition-colors duration-200 cursor-pointer">Status</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
